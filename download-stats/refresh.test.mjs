@@ -88,6 +88,8 @@ test('links every row to its source', async () => {
     assert.equal(rows['github-releases:Inventoros/Inventoros'].url, 'https://api.github.com/repos/Inventoros/Inventoros/releases?per_page=100');
     assert.equal(rows['ghcr:Inventoros/Inventoros/inventoros'].url, 'https://github.com/Inventoros/Inventoros/pkgs/container/inventoros');
     assert.equal(rows['ghcr:Inventoros/Inventoros/inventoros'].registry, 'GitHub Container Registry');
+    assert.equal(rows['ghcr:Inventoros/Inventoros/inventoros'].package, 'ghcr.io/inventoros/inventoros');
+    assert.equal(rows['packagist:inventoros/inventoros'].package, 'inventoros/inventoros');
     for (const row of Object.values(rows)) assert.match(row.url, /^https:\/\//);
 });
 

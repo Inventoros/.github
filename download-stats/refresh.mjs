@@ -159,6 +159,15 @@ export function ghcrPageUrl(source) {
     return `https://github.com/${owner}/${repo}/pkgs/container/${pkg}`;
 }
 
+/** The name people pull, e.g. ghcr.io/inventoros/inventoros. */
+export function ghcrImageName(source) {
+    ghcrPageUrl(source);
+    const [owner, , pkg] = source.split('/');
+    return `ghcr.io/${owner.toLowerCase()}/${pkg.toLowerCase()}`;
+}
+
+export const LABELS = { ghcr: ghcrImageName };
+
 async function ghcr(client, source) {
     const url = ghcrPageUrl(source);
     const { text } = await client.get(url, { html: true });
@@ -201,7 +210,8 @@ export async function refresh({ config, previous = null, client, now = new Date(
 
     for (const source of listSources(config)) {
         const last = previousRows.get(source.key);
-        const base = { key: source.key, registry: REGISTRIES[source.type], package: source.package };
+        const label = LABELS[source.type]?.(source.package) ?? source.package;
+        const base = { key: source.key, registry: REGISTRIES[source.type], package: label };
 
         try {
             const result = await COUNTERS[source.type](client, source.package, last);
