@@ -1,0 +1,12 @@
+{
+  "packagist": [
+    "inventoros/inventoros"
+  ],
+  "github-releases": [
+    "Inventoros/Inventoros",
+    "Inventoros/plugin-shopify"
+  ],
+  "ghcr": [
+    "Inventoros/Inventoros/inventoros"
+  ]
+}

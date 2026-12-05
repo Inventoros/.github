@@ -1,0 +1,93 @@
+name: Download stats
+
+# Counts lifetime downloads for the sources in download-stats/sources.json and
+# publishes download-stats/downloads.json on the download-stats branch, where
+# inventoros.com syncs it from:
+# https://raw.githubusercontent.com/Inventoros/.github/download-stats/downloads.json
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "download-stats/**"
+      - ".github/workflows/download-stats.yml"
+  pull_request:
+    paths:
+      - "download-stats/**"
+      - ".github/workflows/download-stats.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: download-stats-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: node --test download-stats/refresh.test.mjs
+
+  refresh:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      # The last published file carries each source's last good count.
+      - name: Fetch the last published stats
+        run: |
+          if git fetch --quiet origin download-stats; then
+            git show FETCH_HEAD:downloads.json > previous.json
+          else
+            echo "No download-stats branch yet; starting fresh."
+          fi
+
+      - name: Refresh counts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node download-stats/refresh.mjs --sources download-stats/sources.json --previous previous.json --out downloads.json
+
+      # Pull requests stop here: they prove the counters against the live APIs
+      # without publishing anything.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: downloads
+          path: downloads.json
+
+      - name: Publish to the download-stats branch
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git fetch --quiet origin download-stats; then
+            git worktree add --quiet stats FETCH_HEAD
+            git -C stats switch --quiet -C download-stats
+          else
+            git worktree add --quiet --orphan -b download-stats stats
+          fi
+
+          cp downloads.json stats/downloads.json
+          cd stats
+          git add downloads.json
+          if git diff --cached --quiet; then
+            echo "No change to publish."
+            exit 0
+          fi
+          git commit --quiet -m "Download stats: $(node -p "const d = require('./downloads.json'); d.total === null ? 'incomplete' : d.total.toLocaleString('en-US')")"
+          git push --quiet origin download-stats
