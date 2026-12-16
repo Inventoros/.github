@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T01:15:20Z",
+  "generatedAt": "2026-12-16T15:59:57Z",
   "complete": true,
-  "total": 906,
-  "refreshedAt": "2026-12-16T01:15:20Z",
+  "total": 915,
+  "refreshedAt": "2026-12-16T15:59:57Z",
   "sources": [
     {
       "key": "packagist:inventoros/inventoros",
@@ -11,8 +11,8 @@
       "package": "inventoros/inventoros",
       "downloads": 18,
       "url": "https://packagist.org/packages/inventoros/inventoros/stats.json",
-      "fetchedAt": "2026-12-16T01:15:20Z",
-      "attemptedAt": "2026-12-16T01:15:20Z",
+      "fetchedAt": "2026-12-16T15:59:57Z",
+      "attemptedAt": "2026-12-16T15:59:57Z",
       "stale": false,
       "lastError": null,
       "zipAssets": null
@@ -21,10 +21,10 @@
       "key": "github-releases:Inventoros/Inventoros",
       "registry": "GitHub Releases",
       "package": "Inventoros/Inventoros",
-      "downloads": 443,
+      "downloads": 444,
       "url": "https://api.github.com/repos/Inventoros/Inventoros/releases?per_page=100",
-      "fetchedAt": "2026-12-16T01:15:20Z",
-      "attemptedAt": "2026-12-16T01:15:20Z",
+      "fetchedAt": "2026-12-16T15:59:57Z",
+      "attemptedAt": "2026-12-16T15:59:57Z",
       "stale": false,
       "lastError": null,
       "zipAssets": 41
@@ -35,8 +35,8 @@
       "package": "Inventoros/plugin-shopify",
       "downloads": 4,
       "url": "https://api.github.com/repos/Inventoros/plugin-shopify/releases?per_page=100",
-      "fetchedAt": "2026-12-16T01:15:20Z",
-      "attemptedAt": "2026-12-16T01:15:20Z",
+      "fetchedAt": "2026-12-16T15:59:57Z",
+      "attemptedAt": "2026-12-16T15:59:57Z",
       "stale": false,
       "lastError": null,
       "zipAssets": 3
@@ -45,10 +45,10 @@
       "key": "ghcr:Inventoros/Inventoros/inventoros",
       "registry": "GitHub Container Registry",
       "package": "ghcr.io/inventoros/inventoros",
-      "downloads": 441,
+      "downloads": 449,
       "url": "https://github.com/Inventoros/Inventoros/pkgs/container/inventoros",
-      "fetchedAt": "2026-12-16T01:15:20Z",
-      "attemptedAt": "2026-12-16T01:15:20Z",
+      "fetchedAt": "2026-12-16T15:59:57Z",
+      "attemptedAt": "2026-12-16T15:59:57Z",
       "stale": false,
       "lastError": null,
       "zipAssets": null
