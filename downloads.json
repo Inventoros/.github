@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T13:34:53Z",
+  "generatedAt": "2026-12-30T12:53:14Z",
   "complete": true,
-  "total": 1269,
-  "refreshedAt": "2026-12-29T13:34:53Z",
+  "total": 1355,
+  "refreshedAt": "2026-12-30T12:53:14Z",
   "sources": [
     {
       "key": "packagist:inventoros/inventoros",
@@ -11,8 +11,8 @@
       "package": "inventoros/inventoros",
       "downloads": 22,
       "url": "https://packagist.org/packages/inventoros/inventoros/stats.json",
-      "fetchedAt": "2026-12-29T13:34:53Z",
-      "attemptedAt": "2026-12-29T13:34:53Z",
+      "fetchedAt": "2026-12-30T12:53:14Z",
+      "attemptedAt": "2026-12-30T12:53:14Z",
       "stale": false,
       "lastError": null,
       "zipAssets": null
@@ -21,13 +21,13 @@
       "key": "github-releases:Inventoros/Inventoros",
       "registry": "GitHub Releases",
       "package": "Inventoros/Inventoros",
-      "downloads": 478,
+      "downloads": 493,
       "url": "https://api.github.com/repos/Inventoros/Inventoros/releases?per_page=100",
-      "fetchedAt": "2026-12-29T13:34:53Z",
-      "attemptedAt": "2026-12-29T13:34:53Z",
+      "fetchedAt": "2026-12-30T12:53:14Z",
+      "attemptedAt": "2026-12-30T12:53:14Z",
       "stale": false,
       "lastError": null,
-      "zipAssets": 57
+      "zipAssets": 69
     },
     {
       "key": "github-releases:Inventoros/plugin-shopify",
@@ -35,8 +35,8 @@
       "package": "Inventoros/plugin-shopify",
       "downloads": 4,
       "url": "https://api.github.com/repos/Inventoros/plugin-shopify/releases?per_page=100",
-      "fetchedAt": "2026-12-29T13:34:53Z",
-      "attemptedAt": "2026-12-29T13:34:53Z",
+      "fetchedAt": "2026-12-30T12:53:14Z",
+      "attemptedAt": "2026-12-30T12:53:14Z",
       "stale": false,
       "lastError": null,
       "zipAssets": 3
@@ -45,10 +45,10 @@
       "key": "ghcr:Inventoros/Inventoros/inventoros",
       "registry": "GitHub Container Registry",
       "package": "ghcr.io/inventoros/inventoros",
-      "downloads": 765,
+      "downloads": 836,
       "url": "https://github.com/Inventoros/Inventoros/pkgs/container/inventoros",
-      "fetchedAt": "2026-12-29T13:34:53Z",
-      "attemptedAt": "2026-12-29T13:34:53Z",
+      "fetchedAt": "2026-12-30T12:53:14Z",
+      "attemptedAt": "2026-12-30T12:53:14Z",
       "stale": false,
       "lastError": null,
       "zipAssets": null
